@@ -42,6 +42,7 @@ window.addEventListener("scroll", () => {
 navToggle.addEventListener("click", () => {
   navToggle.classList.toggle("active")
   navMenu.classList.toggle("active")
+  navToggle.setAttribute("aria-expanded", String(navMenu.classList.contains("active")))
   document.body.style.overflow = navMenu.classList.contains("active") ? "hidden" : ""
 })
 
@@ -50,6 +51,7 @@ navLinks.forEach((link) => {
   link.addEventListener("click", () => {
     navToggle.classList.remove("active")
     navMenu.classList.remove("active")
+    navToggle.setAttribute("aria-expanded", "false")
     document.body.style.overflow = ""
   })
 })
@@ -147,16 +149,6 @@ function typeEffect() {
 // Start typing effect after page loads
 window.addEventListener("load", () => {
   setTimeout(typeEffect, 1000)
-})
-
-// ===== Parallax Effect for Hero =====
-window.addEventListener("scroll", () => {
-  const scrolled = window.pageYOffset
-  const heroContent = document.querySelector(".hero-content")
-  if (heroContent && scrolled < window.innerHeight) {
-    heroContent.style.transform = `translateY(${scrolled * 0.3}px)`
-    heroContent.style.opacity = 1 - scrolled / window.innerHeight
-  }
 })
 
 // ===== Project Cards Tilt Effect =====
