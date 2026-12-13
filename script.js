@@ -71,6 +71,20 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   })
 })
 
+// ===== "Explore my world": close the clouds, then open /world/ =====
+const cloudVeil = document.getElementById("cloud-veil")
+document.querySelectorAll("[data-clouds]").forEach((link) => {
+  link.addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+    e.preventDefault()
+    cloudVeil.classList.add("closed")
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    setTimeout(() => { window.location.href = link.href }, reduce ? 0 : 1000)
+  })
+})
+// Coming back with the browser's Back button restores this page from cache: part the clouds again.
+window.addEventListener("pageshow", () => cloudVeil.classList.remove("closed"))
+
 // ===== Intersection Observer for Animations =====
 const observerOptions = {
   root: null,

@@ -311,6 +311,7 @@ ul {
 
 .hero-cta {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 36px;
 }
@@ -356,6 +357,18 @@ ul {
 .btn-secondary:hover {
   color: var(--accent-strong);
   background-color: var(--accent-yellow-strong);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hard-lg);
+}
+
+.btn-world {
+  background-color: #d6e8f6;
+  color: var(--text-primary);
+}
+
+.btn-world:hover {
+  background-color: #b9d8f0;
+  color: var(--text-primary);
   transform: translate(-2px, -2px);
   box-shadow: var(--shadow-hard-lg);
 }

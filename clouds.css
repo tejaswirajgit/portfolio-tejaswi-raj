@@ -1,0 +1,62 @@
+/* Cloud transition between the portfolio and /world/. Shared by both pages. */
+.cloud-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+  background: rgba(214, 232, 246, 0);
+  transition: background-color 0.9s ease;
+}
+
+.cloud-veil.closed {
+  pointer-events: auto;
+  background: rgba(214, 232, 246, 1);
+}
+
+.cloud-veil::before,
+.cloud-veil::after {
+  content: "";
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  width: 78%;
+  transition: transform 1s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.cloud-veil::before {
+  left: 0;
+  transform: translateX(-115%);
+  background:
+    radial-gradient(circle at 74% 8%, #fff 0 17vmax, transparent calc(17vmax + 1px)),
+    radial-gradient(circle at 88% 27%, #f4f8fc 0 13vmax, transparent calc(13vmax + 1px)),
+    radial-gradient(circle at 76% 47%, #fff 0 18vmax, transparent calc(18vmax + 1px)),
+    radial-gradient(circle at 90% 66%, #f4f8fc 0 12vmax, transparent calc(12vmax + 1px)),
+    radial-gradient(circle at 74% 88%, #fff 0 18vmax, transparent calc(18vmax + 1px)),
+    linear-gradient(90deg, #fff 0 64%, transparent 64%);
+}
+
+.cloud-veil::after {
+  right: 0;
+  transform: translateX(115%);
+  background:
+    radial-gradient(circle at 26% 14%, #f4f8fc 0 15vmax, transparent calc(15vmax + 1px)),
+    radial-gradient(circle at 12% 35%, #fff 0 14vmax, transparent calc(14vmax + 1px)),
+    radial-gradient(circle at 24% 56%, #f4f8fc 0 17vmax, transparent calc(17vmax + 1px)),
+    radial-gradient(circle at 10% 76%, #fff 0 13vmax, transparent calc(13vmax + 1px)),
+    radial-gradient(circle at 27% 95%, #fff 0 16vmax, transparent calc(16vmax + 1px)),
+    linear-gradient(270deg, #fff 0 64%, transparent 64%);
+}
+
+.cloud-veil.closed::before,
+.cloud-veil.closed::after {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-veil,
+  .cloud-veil::before,
+  .cloud-veil::after {
+    transition-duration: 0.01s;
+  }
+}
